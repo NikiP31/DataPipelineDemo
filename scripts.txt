@@ -1,0 +1,24 @@
+docker compose up -d --force-recreate --remove-orphans
+
+docker exec -it kafka bash
+
+kafka-topics.sh --create --topic raw-data \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 \
+  --replication-factor 1
+
+kafka-topics.sh --create --topic filtered-data \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 \
+  --replication-factor 1
+
+//producer.py
+
+//filter.py
+
+kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic raw-data --from-beginning
+
+docker exec -it kafka kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic filtered-data(optional delete)
+
+//kafka_to_MiniO.py
+pip install pandas pyarrow sqlalchemy psycopg2-binary boto3
